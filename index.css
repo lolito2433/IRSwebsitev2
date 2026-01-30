@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --irs-green: #2D5A27;
+    --irs-green-light: #e9f0e8;
+    --irs-gray: #F9FAFB;
+    --irs-border: #F3F4F6;
+  }
+}
+
+/* Animations */
+@keyframes green-breathing {
+    0%, 100% { 
+        box-shadow: 0 0 2px rgba(45, 90, 39, 0.1); 
+        border-color: rgba(45, 90, 39, 0.2);
+        background-color: #ffffff;
+    }
+    50% { 
+        box-shadow: 0 0 12px rgba(45, 90, 39, 0.4); 
+        border-color: rgba(45, 90, 39, 0.6);
+        background-color: rgba(45, 90, 39, 0.02);
+    }
+}
+
+.animate-green-pulse {
+    animation: green-breathing 4s ease-in-out infinite;
+}
+.animate-green-pulse:nth-child(2n) { animation-delay: 1s; }
+.animate-green-pulse:nth-child(3n) { animation-delay: 2s; }
